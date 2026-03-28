@@ -101,7 +101,7 @@ class CalculateKappaAndConvergenceDialog(QDialog, FORM_CLASS):
         """
         currentLayer = self.iface.mapCanvas().currentLayer()
         distanceArea = QgsDistanceArea()
-        distanceArea.setEllipsoid(currentLayer.crs().ellipsoid())
+        distanceArea.setEllipsoid(currentLayer.crs().ellipsoidAcronym())
         a = distanceArea.ellipsoidSemiMajor()
         b = distanceArea.ellipsoidSemiMinor()
         
@@ -114,7 +114,7 @@ class CalculateKappaAndConvergenceDialog(QDialog, FORM_CLASS):
         longitude = float(self.longEdit.text())
         
         crsDest = self.iface.mapCanvas().currentLayer().crs()
-        crsSrc = crsDest.geographicCrs()
+        crsSrc = crsDest.toGeographicCrs()
         
         coordinateTransformer = QgsCoordinateTransform(crsSrc, crsDest, QgsProject.instance())
         
@@ -126,7 +126,7 @@ class CalculateKappaAndConvergenceDialog(QDialog, FORM_CLASS):
         """Transform the planar coordinates to geographic coordinates
         """
         crsSrc = self.iface.mapCanvas().currentLayer().crs()
-        crsDest = crsSrc.geographicCrs()
+        crsDest = crsSrc.toGeographicCrs()
 
         coordinateTransformer = QgsCoordinateTransform(crsSrc, crsDest, QgsProject.instance())
 
