@@ -46,8 +46,21 @@ Temporary Items
 # Python files
 # =========================
 *.pyc
+*.pyo
+*.pyd
+__pycache__/
 tags
 .dsg_tools.py.swp
+
+# macOS bundles
+# =========================
+__MACOSX/
+
+# Archives
+# =========================
+*.zip
+*.tar.gz
+*.tar.bz2
 
 # LINUX
 # =========================
@@ -58,6 +71,7 @@ tags
 .project
 .pydevproject
 .vscode/
+.idea/
 
 #DSGTools styles
 # =========================

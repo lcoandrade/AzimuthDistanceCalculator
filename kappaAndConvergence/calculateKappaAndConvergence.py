@@ -7,7 +7,7 @@
                               -------------------
         begin                : 2014-09-24
         copyright            : (C) 2014 by Luiz Andrade
-        email                : luiz.claudio@dsg.eb.mil.br
+        email                : lcoandrade@gmail.com
  ***************************************************************************/
 
 /***************************************************************************
@@ -19,11 +19,10 @@
  *                                                                         *
  ***************************************************************************/
 """
-from builtins import str
 import os
 from qgis.PyQt import uic
 from qgis.PyQt.QtWidgets import QDialog
-from qgis.core import QgsCoordinateReferenceSystem, QgsDistanceArea, QgsCoordinateTransform, QgsPointXY, QgsProject
+from qgis.core import QgsDistanceArea, QgsCoordinateTransform, QgsPointXY, QgsProject
 
 import math
 
@@ -102,7 +101,7 @@ class CalculateKappaAndConvergenceDialog(QDialog, FORM_CLASS):
         """
         currentLayer = self.iface.mapCanvas().currentLayer()
         distanceArea = QgsDistanceArea()
-        distanceArea.setEllipsoid(currentLayer.crs().ellipsoidAcronym())
+        distanceArea.setEllipsoid(currentLayer.crs().ellipsoid())
         a = distanceArea.ellipsoidSemiMajor()
         b = distanceArea.ellipsoidSemiMinor()
         
@@ -115,7 +114,7 @@ class CalculateKappaAndConvergenceDialog(QDialog, FORM_CLASS):
         longitude = float(self.longEdit.text())
         
         crsDest = self.iface.mapCanvas().currentLayer().crs()
-        crsSrc = QgsCoordinateReferenceSystem(crsDest.geographicCrsAuthId())
+        crsSrc = crsDest.geographicCrs()
         
         coordinateTransformer = QgsCoordinateTransform(crsSrc, crsDest, QgsProject.instance())
         
@@ -127,7 +126,7 @@ class CalculateKappaAndConvergenceDialog(QDialog, FORM_CLASS):
         """Transform the planar coordinates to geographic coordinates
         """
         crsSrc = self.iface.mapCanvas().currentLayer().crs()
-        crsDest = QgsCoordinateReferenceSystem(crsSrc.geographicCrsAuthId())
+        crsDest = crsSrc.geographicCrs()
 
         coordinateTransformer = QgsCoordinateTransform(crsSrc, crsDest, QgsProject.instance())
 

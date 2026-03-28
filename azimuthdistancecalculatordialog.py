@@ -7,7 +7,7 @@
                              -------------------
         begin                : 2014-09-24
         copyright            : (C) 2014 by Luiz Andrade
-        email                : luiz.claudio@dsg.eb.mil.br
+        email                : lcoandrade@gmail.com
  ***************************************************************************/
 
 /***************************************************************************
@@ -19,7 +19,6 @@
  *                                                                         *
  ***************************************************************************/
 """
-from __future__ import absolute_import
 import os
 
 from qgis.PyQt import uic
@@ -54,7 +53,7 @@ class AzimuthDistanceCalculatorDialog(QDialog, FORM_CLASS):
         currentLayer = self.iface.mapCanvas().currentLayer()
         if currentLayer:
             d = CalculateKappaAndConvergenceDialog(self.iface)
-            d.exec_()
+            d.exec()
         else:
             QMessageBox.warning(self.iface.mainWindow(), self.tr("Warning!"), self.tr("Please, open a layer and select a line or polygon feature."))
 
@@ -65,7 +64,7 @@ class AzimuthDistanceCalculatorDialog(QDialog, FORM_CLASS):
             if selectedFeatures == 1: 
                 selectedFeature = currentLayer.selectedFeatures()[0]
                 d = AzimuthsAndDistancesDialog(self.iface, selectedFeature.geometry())
-                d.exec_()
+                d.exec()
             else:
                 QMessageBox.warning(self.iface.mainWindow(), self.tr("Warning!"), self.tr("One and only one feature must be selected to perform the calculations."))
         else:

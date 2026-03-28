@@ -7,7 +7,7 @@
                               -------------------
         begin                : 2014-09-24
         copyright            : (C) 2014 by Luiz Andrade
-        email                : luiz.claudio@dsg.eb.mil.br
+        email                : lcoandrade@gmail.com
  ***************************************************************************/
 
 /***************************************************************************
@@ -19,8 +19,6 @@
  *                                                                         *
  ***************************************************************************/
 """
-from __future__ import absolute_import
-from builtins import object
 import os
 
 from qgis.PyQt.QtCore import QCoreApplication
@@ -32,13 +30,7 @@ from . import resources_rc
 
 from .azimuthdistancecalculatordialog import AzimuthDistanceCalculatorDialog
 
-try:
-    import ptvsd
-    ptvsd.enable_attach(secret='my_secret', address = ('localhost', 5679))
-except:
-    pass
-
-class AzimuthDistanceCalculator(object):
+class AzimuthDistanceCalculator:
     def __init__(self, iface):
         # Save reference to the QGIS interface
         self.iface = iface
@@ -98,7 +90,7 @@ class AzimuthDistanceCalculator(object):
         # show the dialog
         self.dlg.show()
         # Run the dialog event loop
-        result = self.dlg.exec_()
+        result = self.dlg.exec()
         # See if OK was pressed
         if result == 1:
             # do something useful (delete the line containing pass and

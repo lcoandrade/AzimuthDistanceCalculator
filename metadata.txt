@@ -10,11 +10,11 @@
 
 [general]
 name=Azimuth and Distance Calculator
-qgisMinimumVersion=3.0
+qgisMinimumVersion=4.0
 description=Calculates azimuths and distances for a selected feature. The feature can be either a line or a polygon. The plugin also calculates Meridian Convergence and Kappa Factor for UTM projections to a given geographical coordinate.
-version=2.0.2
+version=3.0.0
 author=Luiz Andrade
-email=luizclaudio.andrade@eb.mil.br
+email=lcoandrade@gmail.com
 about=
 	Azimuth and Distance Calculator Version generates:
 	- Memorial descritivo
@@ -37,6 +37,7 @@ changelog=
 	2.0 - Conversion to QGIS 3
 	2.0.1 - Removing unwanted _MACOSX folder
 	2.0.2 - Fixing the signal of the meridian convergence when  longitude < centralMeridian
+	3.0.0 - Conversion to QGIS 4 (PyQt6, updated deprecated APIs)
 
 # tags are comma separated with spaces allowed
 tags=Document,UTM,Meridian,Azimuth,Patrimonial,Distance,Calculator,Factor,Convergence,Memorial,Kappa

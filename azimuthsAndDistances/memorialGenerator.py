@@ -7,7 +7,7 @@
                               -------------------
         begin                : 2014-09-24
         copyright            : (C) 2014 by Luiz Andrade
-        email                : luiz.claudio@dsg.eb.mil.br
+        email                : lcoandrade@gmail.com
  ***************************************************************************/
 
 /***************************************************************************
@@ -19,8 +19,6 @@
  *                                                                         *
  ***************************************************************************/
 """
-from builtins import str
-from builtins import range
 import shutil
 import os
 import time
@@ -117,7 +115,7 @@ class MemorialGenerator(QDialog, FORM_CLASS):
     def createSimpleMemorial(self):
         tempDoc = QDomDocument()
         simple = QFile(self.simpleMemorial)
-        simple.open(QIODevice.ReadOnly)
+        simple.open(QIODevice.OpenModeFlag.ReadOnly)
         loaded = tempDoc.setContent(simple)
         simple.close()
         

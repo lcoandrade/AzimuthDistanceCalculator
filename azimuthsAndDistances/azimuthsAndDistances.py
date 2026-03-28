@@ -7,7 +7,7 @@
                               -------------------
         begin                : 2014-09-24
         copyright            : (C) 2014 by Luiz Andrade
-        email                : luiz.claudio@dsg.eb.mil.br
+        email                : lcoandrade@gmail.com
  ***************************************************************************/
 
 /***************************************************************************
@@ -19,12 +19,10 @@
  *                                                                         *
  ***************************************************************************/
 """
-from builtins import str
-from builtins import range
 import os
 from qgis.PyQt import uic
 from qgis.PyQt.QtWidgets import QDialog, QTableWidgetItem, QMessageBox
-from qgis.core import QgsWkbTypes, QgsGeometry
+from qgis.core import Qgis, QgsGeometry, QgsPointXY
 
 import math
 from decimal import Decimal
@@ -69,7 +67,8 @@ class AzimuthsAndDistancesDialog(QDialog, FORM_CLASS):
                 selectedFeature = currentLayer.selectedFeatures()[0]
 
                 centroid = selectedFeature.geometry().centroid()
-                geoPoint = convergenceCalculator.getGeographicCoordinates(centroid.asPoint().x(), centroid.asPoint().y())
+                centroidPt = QgsPointXY(centroid.constGet())
+                geoPoint = convergenceCalculator.getGeographicCoordinates(centroidPt.x(), centroidPt.y())
                 self.centralMeridian = convergenceCalculator.getCentralMeridian(geoPoint.x())
 
                 convergence = convergenceCalculator.calculateConvergence2(geoPoint.x(), geoPoint.y(), a, b)
@@ -109,7 +108,7 @@ class AzimuthsAndDistancesDialog(QDialog, FORM_CLASS):
                 confrontingList.append(item.text())
 
             d = MemorialGenerator(self.iface.mapCanvas().currentLayer().crs().description(), self.centralMeridian, self.lineEdit.text(), self.tableWidget, self.area, self.perimeter)
-            d.exec_()
+            d.exec()
 
     def isValidType(self):
         """Verifies the geometry type.
@@ -118,13 +117,16 @@ class AzimuthsAndDistancesDialog(QDialog, FORM_CLASS):
             QMessageBox.information(self.iface.mainWindow(), self.tr("Warning!"), self.tr("The limit of a patrimonial area must be a single part geometry."))
             return False
 
-        if self.geom.type() == QgsWkbTypes.LineGeometry:
-            self.points = self.geom.asPolyline()
+        if self.geom.type() == Qgis.GeometryType.Line:
+            self.points = [QgsPointXY(v) for v in self.geom.vertices()]
             if self.points[0].y() < self.points[-1].y():
                 self.points = self.points[::-1]
             return True
-        elif self.geom.type() == QgsWkbTypes.PolygonGeometry:
-            points = self.setClockWiseRotation(self.geom.asPolygon()[0])
+        elif self.geom.type() == Qgis.GeometryType.Polygon:
+            polygon = self.geom.constGet()
+            outer_ring = polygon.exteriorRing()
+            ring_points = [QgsPointXY(outer_ring.pointN(i)) for i in range(outer_ring.numPoints())]
+            points = self.setClockWiseRotation(ring_points)
             yMax = self.geom.boundingBox().yMaximum()
             self.points = self.setFirstPointToNorth(points, yMax)
             return True
