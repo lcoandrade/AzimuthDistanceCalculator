@@ -51,9 +51,7 @@ class CalculateKappaAndConvergenceDialog(QDialog, FORM_CLASS):
         kappaZero = 0.9996
         latitude = float(self.latEdit.text())
         longitude = float(self.longEdit.text())
-        centralMeridian = int(abs(longitude)/6)*6 + 3
-        if longitude < 0:
-            centralMeridian = centralMeridian*(-1)
+        centralMeridian = self.getCentralMeridian(longitude)
         
         b = math.cos(math.radians(latitude))*math.sin(math.radians(longitude - centralMeridian))
         
@@ -71,9 +69,7 @@ class CalculateKappaAndConvergenceDialog(QDialog, FORM_CLASS):
     def calculateConvergence2(self, longitude, latitude, a, b):
         """Calculates the meridian convergence
         """
-        centralMeridian = int(abs(longitude)/6)*6 + 3
-        if longitude < 0:
-            centralMeridian = centralMeridian*(-1)
+        centralMeridian = self.getCentralMeridian(longitude)
 
         deltaLong = abs( centralMeridian - longitude )
 
@@ -135,9 +131,16 @@ class CalculateKappaAndConvergenceDialog(QDialog, FORM_CLASS):
         return geoPoint
 
     def getCentralMeridian(self, longitude):
-        centralMeridian = int(abs(longitude)/6)*6 + 3
-        if longitude < 0:
-            centralMeridian = centralMeridian*(-1)
+        centralMeridian = int
+
+        utmZoneOverride = int(self.utmZoneSpinBox.value())
+
+        if (utmZoneOverride != 0):
+            centralMeridian = int(utmZoneOverride - 31) * 6 + 3
+        else:
+            centralMeridian = int(abs(longitude)/6)*6 + 3
+            if longitude < 0:
+                centralMeridian = centralMeridian*(-1)
 
         return centralMeridian
 
